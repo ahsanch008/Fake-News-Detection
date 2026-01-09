@@ -1,0 +1,14 @@
+{
+  "name": "NewsLens",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "setup": "npm --prefix server install && npm --prefix client install && python -m pip install -r model/requirements.txt",
+    "prestart": "npm run setup",
+    "start": "concurrently -n server,client -c green,cyan \"npm --prefix server start\" \"npm --prefix client run dev\"",
+    "dev": "npm run start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}
